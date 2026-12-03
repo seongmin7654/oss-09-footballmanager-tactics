@@ -16,11 +16,29 @@ img {
   height: auto;
 }
 
+
 header {
-  background: linear-gradient(135deg, #0d1b2a, #1b263b);
+  background:
+    linear-gradient(
+      rgba(13, 27, 42, 0.55),
+      rgba(27, 38, 59, 0.75)
+    ),
+    url("./images/pep-guardiola.png");
+
+  background-size: cover;
+  background-position: center 35%;
+  background-repeat: no-repeat;
+
   color: #ffffff;
   text-align: center;
-  padding: 2.2rem 1rem;
+  padding: 5rem 1rem;
+
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
 }
 
 header h1 {
@@ -137,6 +155,7 @@ main li {
   background-color: #f8fafc;
   border: 1px solid #dde4ed;
   border-top: 4px solid #415a77;
+
   border-radius: 8px;
   padding: 1.2rem;
 }
@@ -165,6 +184,7 @@ main li {
   height: auto;
   margin: 0 1.5rem 1rem 0;
   border-radius: 8px;
+
   border: 1px solid #d8e0ea;
 }
 
@@ -268,4 +288,6 @@ footer {
     padding: 0.5rem;
     font-size: 0.88rem;
   }
+
 }
+
