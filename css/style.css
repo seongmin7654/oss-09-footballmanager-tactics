@@ -291,3 +291,178 @@ footer {
 
 }
 
+/* =========================================
+   홈 화면(index.html) 전용: FM 전술 카드 그리드
+   ========================================= */
+.coach-section {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  border: none;
+}
+
+.coach-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.coach-card {
+  --accent: #334e68;
+  background-color: #ffffff;
+  border-radius: 10px;
+  border-top: 5px solid var(--accent);
+  padding: 20px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.coach-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* 감독별 포인트 컬러 (10% 강조) */
+.coach-card.theme-cruyff    { --accent: #D95D1E; }
+.coach-card.theme-mourinho  { --accent: #034694; }
+.coach-card.theme-simeone   { --accent: #1E293B; }
+.coach-card.theme-enrique   { --accent: #881337; }
+.coach-card.theme-guardiola { --accent: #0E7490; }
+.coach-card.theme-klopp     { --accent: #C8102E; }
+
+.card-top {
+  margin-bottom: 10px;
+}
+
+.formation-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.coach-card:hover .formation-badge {
+  background-color: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.coach-card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #1e293b;
+}
+
+.coach-en {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.card-desc {
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.5;
+  margin: 10px 0 12px;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.card-tags span {
+  font-size: 0.78rem;
+  color: #475569;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* FM 스타일 전술 능력치 바 */
+.stat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+.stat-label {
+  width: 58px;
+  color: #475569;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.stat-bar {
+  flex: 1;
+  height: 8px;
+  background-color: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.stat-fill {
+  height: 100%;
+  background-color: var(--accent);
+  border-radius: 999px;
+}
+
+.stat-num {
+  width: 24px;
+  text-align: right;
+  font-weight: 700;
+  color: #334155;
+  flex-shrink: 0;
+}
+
+/* 하단 상세 보기 버튼 */
+.card-btn {
+  margin-top: auto;
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
+  border-radius: 6px;
+  padding: 8px 12px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.card-btn:hover {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+/* 홈 화면 카드 반응형 */
+@media (max-width: 900px) {
+  .coach-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .coach-grid {
+    grid-template-columns: 1fr;
+  }
+}
