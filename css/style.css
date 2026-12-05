@@ -23,7 +23,7 @@ header {
       rgba(13, 27, 42, 0.55),
       rgba(27, 38, 59, 0.75)
     ),
-    url("./images/pep-guardiola.png");
+    url("../images/pep-guardiola.png");
 
   background-size: cover;
   background-position: center 35%;
