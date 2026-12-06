@@ -6,11 +6,6 @@
   <title>위르겐 클롭 - 축구 전술 명장</title>
   <link rel="stylesheet" href="../css/style.css">
   <style>
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
     .meta-list {
       list-style: none;
       padding-left: 0;
@@ -18,12 +13,65 @@
     .meta-list li {
       padding: 0.25rem 0;
     }
+    .accordion-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    details.info-box {
+      border: 1px solid #d8e0ea;
+      border-left: 5px solid #C8102E;
+      border-radius: 8px;
+      background-color: #f8fafc;
+      overflow: hidden;
+      transition: box-shadow 0.2s ease;
+    }
+    details.info-box[open] {
+      background-color: #ffffff;
+      box-shadow: 0 4px 12px rgba(200, 16, 46, 0.1);
+    }
+    details.info-box summary {
+      cursor: pointer;
+      padding: 1rem 1.2rem;
+      font-weight: 700;
+      color: #1b263b;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    details.info-box summary::-webkit-details-marker {
+      display: none;
+    }
+    details.info-box summary:hover {
+      background-color: #fdf2f4;
+    }
+    .toggle-badge {
+      font-size: 0.8rem;
+      color: #C8102E;
+      background-color: #fee2e2;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    details.info-box[open] .toggle-badge::after {
+      content: "접기 ▲";
+    }
+    details.info-box:not([open]) .toggle-badge::after {
+      content: "자세히 보기 ▼";
+    }
+    .info-body {
+      padding: 0.9rem 1.2rem 1.2rem;
+      border-top: 1px solid #e6ebf1;
+    }
   </style>
 </head>
 <body>
   <header>
-    <h1>위르겐 클롭 (Jürgen Klopp)</h1>
-    <p>Jürgen Norbert Klopp · 게겐프레싱과 헤비메탈 축구의 상징</p>
+    <h1>위르겐 클롭 (Jürgen Norbert Klopp)</h1>
+    <p>위르겐 노르베르트 클롭 · 독일 국적의 축구선수 출신 감독</p>
   </header>
 
   <nav>
@@ -41,14 +89,13 @@
   <main>
     <section class="clearfix">
       <h2>감독 프로필</h2>
-      <p class="subtitle">독일 국적의 축구선수 출신 감독 · 현 독일 축구 국가대표팀 감독</p>
+      <p class="subtitle">공을 잃은 직후 상대를 강하게 압박 &amp; 탈취해 상대 수비가 정돈되기 전에 공격</p>
       <img src="../images/jurgen-klopp.jpg" alt="위르겐 클롭" class="profile-img">
       <ul class="meta-list">
-        <li><strong>본명:</strong> 위르겐 노르베르트 클롭 (Jürgen Norbert Klopp)</li>
-        <li><strong>출생:</strong> 1967년 6월 16일, 독일 슈투트가르트</li>
-        <li><strong>주요 경력:</strong> 마인츠 05 → 도르트문트 → 리버풀 FC → 레드불 총괄 → 독일 국가대표팀</li>
-        <li><strong>대표 포메이션:</strong> 4-3-3 (도르트문트 시절 4-2-3-1)</li>
-        <li><strong>통산 주요 성과:</strong> 마인츠 최초 분데스리가 승격, 도르트문트 최초 더블(2011-12), 리버풀 30년 만의 리그 우승(2019-20) 및 모든 메이저 트로피 석권</li>
+        <li><strong>이름:</strong> Jürgen Norbert Klopp (위르겐 노르베르트 클롭)</li>
+        <li><strong>국적:</strong> 독일 (축구선수 출신 감독)</li>
+        <li><strong>지휘 팀:</strong> FSV 마인츠 05 → 보루시아 도르트문트 → 리버풀 FC → 독일 국가대표팀</li>
+        <li><strong>핵심 전술:</strong> 게겐 프레싱, 4-3-3 포메이션, 풀백 공격 가담, 미드필더 높은 활동량</li>
       </ul>
       <blockquote>
         "세상 어떤 플레이메이커도 게겐프레싱보다 좋은 찬스를 만들어 줄 수는 없다."
@@ -56,80 +103,92 @@
     </section>
 
     <section>
-      <h2>전술 철학 핵심 3요소</h2>
-      <p>클롭은 공을 빼앗긴 직후 수비로 물러서지 않고 즉각 압박해 공격 기회를 창출하는 <strong>공수 전환의 연속성</strong>을 강조합니다.</p>
-      <div class="cards">
-        <div class="card">
-          <h3>게겐프레싱</h3>
-          <p>공을 잃는 순간을 곧바로 공격의 시작점으로 삼습니다. 주변 선수들이 패스 길목을 좁혀 공을 재탈취한 뒤 상대 수비가 정돈되기 전 득점을 노립니다.</p>
-        </div>
-        <div class="card">
-          <h3>양면 전환 (Transition)</h3>
-          <p><strong>Positive Transition</strong>으로 빠르게 역습을 전개하고, <strong>Negative Transition</strong> 상황에서는 즉시 전방 압박으로 전환해 주도권을 뺏기지 않습니다.</p>
-        </div>
-        <div class="card">
-          <h3>헤비메탈 축구</h3>
-          <p>격렬한 에너지와 왕성한 활동량, 빠른 템포로 관중을 열광시키는 역동적인 공격 축구를 추구하며 약체 팀을 우승 후보로 끌어올렸습니다.</p>
-        </div>
+      <h2>주요 감독 커리어 (클릭하여 상세 보기)</h2>
+      <div class="accordion-group">
+        <details class="info-box" open>
+          <summary>
+            <span>1. FSV 마인츠 05 (2001 ~ 2008) — 270경기 (승률 40.4%)</span>
+            <span class="toggle-badge"></span>
+          </summary>
+          <div class="info-body">
+            <ul>
+              <li>구단 역사상 첫 1부 리그 승격을 달성했습니다.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="info-box">
+          <summary>
+            <span>2. 보루시아 도르트문트 (2008 ~ 2015) — 319경기 (승률 56.4%) · 5개 트로피</span>
+            <span class="toggle-badge"></span>
+          </summary>
+          <div class="info-body">
+            <ul>
+              <li>특유의 전방 압박 전술 ‘게겐 프레싱’을 정립하여 구단 최초 리그 2연패를 달성했습니다.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="info-box">
+          <summary>
+            <span>3. 리버풀 FC (2015 ~ 2024) — 491경기 (승률 62.1%) · 8개 트로피</span>
+            <span class="toggle-badge"></span>
+          </summary>
+          <div class="info-body">
+            <ul>
+              <li>(18/19 시즌) 손흥민이 있던 토트넘을 꺾고 구단 통산 6번째 챔피언스리그 우승을 달성했습니다.</li>
+              <li>(19/20 시즌) 7경기 잔여 상태에서 EPL 역사상 최단기간 우승을 기록했습니다.</li>
+              <li>리버풀 감독 역사 최초로 구단이 참가할 수 있는 모든 메이저 트로피를 석권했습니다.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="info-box">
+          <summary>
+            <span>4. 독일 국가대표팀 (2026년 7월 ~) — 6경기 (승률 50%)</span>
+            <span class="toggle-badge"></span>
+          </summary>
+          <div class="info-body">
+            <ul>
+              <li>2026년 7월부터 독일 국가대표팀 감독으로 활동하고 있습니다.</li>
+            </ul>
+          </div>
+        </details>
       </div>
     </section>
 
     <section>
-      <h2>세부 전술 메커니즘 (4-3-3 기준)</h2>
-      <div class="tactic-item">
-        <h4>1. 전방 스리톱의 역할 (마네 - 피르미누 - 살라)</h4>
-        <p>전방 3명은 단순한 골잡이가 아니라 <strong>압박의 1차 저지선</strong>입니다. 중앙의 피르미누가 상대 수비수의 시야와 중앙 패스 경로를 차단하면, 측면의 마네와 살라가 안쪽으로 폭발적인 침투를 시도해 마무리합니다.</p>
-      </div>
-      <div class="tactic-item">
-        <h4>2. 풀백을 플레이메이커로 쓰는 측면 전개</h4>
-        <p>트렌트 알렉산더-아놀드와 앤디 로버트슨 등 양쪽 풀백이 윙어처럼 높게 전진해 정교한 얼리 크로스와 반대 전환 패스를 공급합니다. 이는 상대 수비를 측면으로 끌어내 중앙 공간을 열며, 세컨볼 경합과 역압박의 핵심 고리 역할을 합니다.</p>
-      </div>
-      <div class="tactic-item">
-        <h4>3. 미드필더의 전술적 헌신과 활동량</h4>
-        <p>측면 풀백이 높이 올라간 뒷공간을 커버하고, 게겐프레싱 시 2선에서 압박 숫자를 맞춰주기 위해 중앙 미드필더(헨더슨, 파비뉴, 바이날둠 등)의 높은 활동량과 전술 이해도가 전술 완성도를 결정짓습니다.</p>
-      </div>
-    </section>
+      <h2>대표 전술 (클릭하여 상세 보기)</h2>
+      <p>각 전술 항목을 누르면 세부 내용이 펼쳐집니다.</p>
+      <div class="accordion-group">
+        <details class="info-box" open>
+          <summary>
+            <span>Ⅰ. 게겐 프레싱 – 빠른 압박과 빠른 공격 타이밍</span>
+            <span class="toggle-badge"></span>
+          </summary>
+          <div class="info-body">
+            <p>일반적인 수비 대형과 달리 공을 빼앗긴 직후 즉각적인 압박으로 공을 재탈취하는 전술로, <strong>공을 잃는 순간을 공격의 시작점</strong>으로 보는 공격과 수비의 연속적 과정입니다.</p>
+            <p><strong>흐름:</strong> 공을 잃음 &rarr; 즉시 압박 &rarr; 주변 선수들 패스 경로 차단 &rarr; 수비 간격 좁혀 수비 &rarr; 탈취 후 수비 정돈되기 전 공격</p>
+            <ul>
+              <li><strong>Positive transition:</strong> 상대가 수비 대형을 갖추기 전에 빠른 공격으로 공격적 날카로움을 증대합니다.</li>
+              <li><strong>Negative transition:</strong> 공을 잃는 즉시 게겐프레싱을 통한 빠른 압박 및 공격으로 전환합니다.</li>
+            </ul>
+          </div>
+        </details>
 
-    <section>
-      <h2>구단별 감독 커리어 및 트로피</h2>
-      <div class="table-wrap">
-        <table>
-          <caption>위르겐 클롭 주요 팀 통산 기록 및 수상 내역</caption>
-          <thead>
-            <tr>
-              <th>기간 / 팀</th>
-              <th>경기 수 · 승률</th>
-              <th>트로피</th>
-              <th>핵심 업적 및 전술적 의의</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>2001 ~ 2008</strong><br>FSV 마인츠 05</td>
-              <td>270경기<br>(승률 40.4%)</td>
-              <td>1부 리그 승격<br>(2003-04)</td>
-              <td>은퇴 직후 감독으로 부임해 구단 역사상 첫 분데스리가 승격을 이끌며 지도력을 입증.</td>
-            </tr>
-            <tr>
-              <td><strong>2008 ~ 2015</strong><br>보루시아 도르트문트</td>
-              <td>319경기<br>(승률 56.4%)</td>
-              <td><strong>5개</strong><br>(리그 2, 포칼 1, 슈퍼컵 2)</td>
-              <td>게겐프레싱 정립. 분데스리가 2연패(10-11, 11-12) 및 구단 최초 더블 달성, 12-13 UCL 준우승.</td>
-            </tr>
-            <tr>
-              <td><strong>2015 ~ 2024</strong><br>리버풀 FC</td>
-              <td>491경기<br>(승률 62.1%)</td>
-              <td><strong>8개</strong><br>(UCL 1, EPL 1, FA컵 1, 리그컵 2 등)</td>
-              <td>18-19 UCL 우승, 19-20 시즌 7경기 잔여 EPL 역대 최단기간 우승. 구단이 참가한 모든 메이저 대회 석권.</td>
-            </tr>
-            <tr>
-              <td><strong>2025 ~ 현재</strong><br>레드불 → 독일 대표팀</td>
-              <td>독일 대표팀<br>(2026년 7월 부임)</td>
-              <td>-</td>
-              <td>2025년 레드불 글로벌 축구 총괄 역임 후, 2026년 7월부터 독일 국가대표팀 지휘봉을 잡음.</td>
-            </tr>
-          </tbody>
-        </table>
+        <details class="info-box">
+          <summary>
+            <span>Ⅱ. 포메이션 활용 (4-3-3 · 풀백 공격 가담 · 미드필더)</span>
+            <span class="toggle-badge"></span>
+          </summary>
+          <div class="info-body">
+            <ul>
+              <li><strong>① 4-3-3 포메이션:</strong> 전방 3명(마네-피르미누-살라)이 골 넣는 공격수뿐 아니라 압박의 시작점과 공격 전환의 핵심 역할을 합니다. 중앙 공격수는 상대 시야와 패스 경로를 제한하고, 측면 공격수의 적극적 움직임으로 유기적인 공격을 펼칩니다.</li>
+              <li><strong>② 풀백의 공격 가담:</strong> 공격적이고 패스 공급원 역할을 하는 아놀드-로버트슨 풀백을 통해 찬스를 늘리고, 크로스를 통한 득점이나 반대 전환으로 상대 수비의 어려움을 높입니다. 게겐프레싱과 결합해 상대 패스 선택지를 제한하고 볼 탈취 가능성을 높이며, 2차 공격 가능성을 높이는 세컨볼 유지의 핵심입니다.</li>
+              <li><strong>③ 미드필더의 높은 활동량과 전술적 이해:</strong> 공격과 수비의 연속성이 중요한 클롭의 전술에서 미드필더의 높은 활동량과 전술 이해도로 전술의 가치를 극대화합니다.</li>
+            </ul>
+          </div>
+        </details>
       </div>
     </section>
   </main>
@@ -137,7 +196,7 @@
   <footer>
     <p>&copy; 2026 oss-09-footballmanager-tactics | 이미지 출처: Wikimedia Commons (CC)</p>
     <p class="credit">
-      현재 버전: <a href="https://github.com/seongmin7654/oss-09-footballmanager-tactics/releases/tag/v1.0" target="_blank">v1.0 릴리스 보기</a>
+      현재 버전: <a href="https://github.com/seongmin7654/oss-09-footballmanager-tactics/releases/tag/v1.0" target="_blank">v1.0 릴리스 노트 및 소스 다운로드</a>
     </p>
   </footer>
 </body>
