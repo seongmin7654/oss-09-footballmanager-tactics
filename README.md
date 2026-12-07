@@ -4,6 +4,7 @@
 
 ## 배포 주소
 * **GitHub Pages:** https://seongmin7654.github.io/oss-09-footballmanager-tactics/
+* **정식 릴리스 (v1.0):** https://github.com/seongmin7654/oss-09-footballmanager-tactics/releases/tag/v1.0
 * PC 및 모바일 반응형 화면을 모두 지원합니다.
 
 ---
@@ -12,7 +13,7 @@
 
 | 이름 | GitHub ID | 역할 | 담당 업무 및 페이지 |
 |---|---|---|---|
-| 주성민 | `@seongmin7654` | 팀장 | 저장소 초기 구조·기본 메뉴 및 CSS 세팅, PR 리뷰·병합, README 초안 작성, **펩 과르디올라(`guardiola.html`) · 위르겐 클롭(`klopp.html`)** 페이지 및 이미지 작업 |
+| 주성민 | `@seongmin7654` | 팀장 | 저장소 초기 구조·기본 메뉴 및 CSS 세팅, PR 리뷰·병합, README 초안 작성 및 발표 자료 업로드, **펩 과르디올라(`guardiola.html`) · 위르겐 클롭(`klopp.html`)** 페이지 및 이미지 작업, 클릭형 UI 작업, 'v1.0' 릴리스 및 Github Pages 배포 관리 |
 | 김현우 | `@khw-alt` | 아이디어 & 코드 작성 | 홈 화면(`index.html`) FM 전술 카드 UI 개편, 공용·반응형 CSS(`style.css`) 및 모바일 네비게이션 수정, **요한 크루이프(`cruyff.html` + 심화 2종) · 조세 무리뉴(`mourinho.html` + 심화 2종)** 페이지 제작, MIT 라이선스 추가 |
 | 손예현 | `@sonyh0115` | 아이디어 & 코드 작성 | 전술 자료 조사, **디에고 시메오네(`simeone.html`) · 루이스 엔리케(`enrique.html`)** 페이지 제작 및 프로필 이미지 정리 |
 
@@ -27,6 +28,7 @@
 * **심화 분석 서브페이지 (`pages/`):**
   * `cruyff-tactics.html` / `cruyff-dreamteam.html`: 3-4-3 다이아몬드 순수 CSS 전술판, 1992 바르셀로나 드림팀과 전술 계보
   * `mourinho-tactics.html` / `mourinho-legacy.html`: 4-2-3-1 고속 역습 순수 CSS 전술판, 트레블 위업과 실리 축구의 계보
+  * 'guardiola.html' / 'klopp.html': '<details>''<summary>' 기반 **클릭형 아코디언 UI** (커리어 전술 상세 펼치기/접기) 구현
 
 ### 사용 기술
 * **Frontend:** HTML5 (시맨틱 태그, `table`, `details`), CSS3 (Flexbox, CSS Grid, Media Queries 반응형 레이아웃, 순수 CSS 전술판)
@@ -54,6 +56,8 @@
   * 모바일 환경에서 상단 네비게이션 바(`sticky`)가 본문을 가리는 반응형 버그 원인 분석 및 수정
   * 크루이프·무리뉴 심화 분석 서브페이지 HTML 초안 작성 및 태그 중복·구조 검수
   * GitHub 브랜치·PR 관리 및 `README.md` 7개 필수 항목 문서화 정리
+  * 과르디올라·클롭 페이지 클릭형 아코디언 UI 구현, 이미지 경로·확장자('.avif) 오류 해결
+  * GitHub Pages 배포 트러블슈팅 및 `v1.0` 릴리스 생성·연동
 * **검수 및 반영:** AI가 제안한 모든 코드는 팀원이 직접 VS코드에서 접속 테스트를 거쳐 프로젝트 규격에 맞게 수정·검증한 뒤 반영했습니다.
 
 ---
