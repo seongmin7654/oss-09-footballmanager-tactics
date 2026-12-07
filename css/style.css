@@ -18,27 +18,10 @@ img {
 
 
 header {
-  background:
-    linear-gradient(
-      rgba(13, 27, 42, 0.55),
-      rgba(27, 38, 59, 0.75)
-    ),
-    url("../images/pep-guardiola.png");
-
-  background-size: cover;
-  background-position: center 35%;
-  background-repeat: no-repeat;
-
+  background: linear-gradient(135deg, #0d1b2a, #1b263b);
   color: #ffffff;
   text-align: center;
-  padding: 5rem 1rem;
-
-  min-height: 350px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-
+  padding: 2.2rem 1rem;
 }
 
 header h1 {
